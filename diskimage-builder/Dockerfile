@@ -1,4 +1,4 @@
-FROM docker.io/ubuntu:26.04
+FROM docker.io/ubuntu:24.04
 
 RUN apt-get update \
     && apt-get install -y sudo \
@@ -7,7 +7,7 @@ RUN apt-get update \
     && echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/010_builder-nopasswd
 
 RUN apt-get install -y --no-install-recommends python3-venv git \
-    procps qemu-utils qemu-user-binfmt squashfs-tools debootstrap gdisk kpartx dosfstools e2fsprogs \
+    procps qemu-utils qemu-user-static squashfs-tools debootstrap gdisk kpartx dosfstools e2fsprogs \
     podman uidmap fuse-overlayfs
 
 USER builder
