@@ -10,7 +10,7 @@ on:
 
 jobs:
   build-image:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -27,7 +27,7 @@ jobs:
           venv/bin/pip install -U pip
           venv/bin/pip install -r diskimage-builder/requirements.txt
           sudo apt update
-          sudo apt install -y procps qemu-utils qemu-user-static squashfs-tools debootstrap gdisk kpartx dosfstools podman uidmap fuse-overlayfs
+          sudo apt install -y procps qemu-utils qemu-user-binfmt squashfs-tools debootstrap gdisk kpartx dosfstools podman uidmap fuse-overlayfs
 
       - name: Run diskimage-builder
         env:
